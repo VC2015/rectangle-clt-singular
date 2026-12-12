@@ -1,0 +1,888 @@
+{
+  "Theorem 1": {
+    "lead": "How much does the covariance matter when it is nearly singular? The expected Gaussian maximum measures the relevant size of the coordinate set. This theorem resolves Conjecture 1 of the first version.",
+    "steps": [
+      "Work on the range of the covariance. Each rectangle becomes a system of \\(m=2p\\) inequalities with unit normals. Lemma 2 replaces the indicator by a logistic function at cost \\(Ch\\kappa L\\), where \\(\\kappa\\) controls boundary probabilities.",
+      "Choose \\(h=A\\delta\\) for a sufficiently large absolute constant. A short Slepian interpolation adds Gaussian variance. The next path varies the probability of retaining each summand and rescales retained summands so that the covariance stays fixed.",
+      "Proposition 1 controls the initial comparison and the second half of the seeded path. If \\(hL\\) is too large, the elementary bound by \\(1\\) already suffices.",
+      "On the first half, integrating the fourth-order bound directly would cost a logarithm. Proposition H.1 bounds the increments up to \\(h^2m^6\\) and from \\(m^{-6}\\) onward, within this half. When the intervals overlap, these two bounds suffice.",
+      "On a gap between the intervals, integrate the two estimates of Lemma G.2. The endpoints cancel the dimension factors because the rank is at most \\(m\\). Lemma C.2 then gives \\(\\kappa\\le Cg_\\Sigma\\)."
+    ],
+    "uses": [
+      "Lemma 2",
+      "Proposition 1",
+      "Proposition H.1",
+      "Lemma G.2",
+      "Lemma C.2"
+    ],
+    "lines": [
+      [
+        868,
+        1171
+      ],
+      [
+        1173,
+        1322
+      ],
+      [
+        1599,
+        1618
+      ],
+      [
+        1619,
+        1642
+      ],
+      [
+        1643,
+        1666
+      ]
+    ]
+  },
+  "Corollary 1": {
+    "lead": "Normalizing each observation by the square root of the sample size turns the uniform observation bound into the summand envelope required by Theorem 1.",
+    "steps": [
+      "Set \\(\\xi_i=X_i/\\sqrt n\\). The new summands have envelope \\(B/\\sqrt n\\), and their sum has unit coordinate variances.",
+      "Substitute this envelope and the width of the matching Gaussian into Theorem 1."
+    ],
+    "uses": [
+      "Theorem 1"
+    ],
+    "lines": [
+      [
+        218,
+        229
+      ],
+      [
+        233,
+        237
+      ]
+    ]
+  },
+  "Corollary 2": {
+    "lead": "A common cap makes every observation bounded while preserving the signed-coordinate geometry that controls the Gaussian width.",
+    "steps": [
+      "Cap each coordinate at \\(4K\\log(en)\\), recenter, and decompose the normalized sum into its capped and discarded parts. Exponential tails bound the discarded marginal variances and the probability of a large maximum displacement.",
+      "The cap is odd and 1-Lipschitz, so it contracts the second moments of all signed coordinate differences. Sudakov–Fernique comparison bounds the capped Gaussian width by \\(g_n\\). In the nontrivial regime, standardization costs at most a factor of \\(2\\) in width.",
+      "Use Theorem 1 on the standardized capped sum. Couple its unstandardized Gaussian target to the original target by matching the full block covariance of the capped and discarded parts.",
+      "Enlarge and shrink each rectangle by the two displacement bounds. Lemma 1 controls the resulting shell for the original Gaussian by its thickness times \\(g_n\\), giving a transfer cost of order \\(b_ng_nL\\)."
+    ],
+    "uses": [
+      "Theorem 1",
+      "Lemma 1"
+    ],
+    "lines": [
+      [
+        6105,
+        6178
+      ],
+      [
+        6179,
+        6223
+      ],
+      [
+        6224,
+        6255
+      ],
+      [
+        6256,
+        6303
+      ]
+    ]
+  },
+  "Theorem 2": {
+    "lead": "A moment bound on the largest coordinate permits rare, large observations, and a separate fourth-moment bound measures how much of their size can fall on any particular coordinate.",
+    "steps": [
+      "Condition on the locations and values of the observations exceeding a threshold \\(T\\). The remaining centered observations are independent and bounded. Lemma E.1 controls the expected displacement from the discarded terms.",
+      "After standardization, apply Theorem 1 conditionally. Compare the conditional and target covariances by adding independent Gaussian shifts. Gaussian anti-concentration converts their expected sizes into errors in rectangle probabilities.",
+      "For \\(n\\ge L\\), the choice \\(T=2B(n/L)^{1/q}\\) balances truncation and bounded approximation. For \\(n<L\\), use the probability bound by \\(1\\).",
+      "With coordinate fourth moments, Lemma E.2 separates the variance cost and the large increments. Lemma E.5 controls their maximum by a Bennett inequality. Both conclusions then hold, so we may take the smaller bound."
+    ],
+    "uses": [
+      "Theorem 1",
+      "Lemma 1",
+      "Lemma E.1",
+      "Lemma E.2",
+      "Lemma E.5"
+    ],
+    "lines": [
+      [
+        6497,
+        6595
+      ],
+      [
+        6596,
+        6722
+      ],
+      [
+        6724,
+        6737
+      ],
+      [
+        7221,
+        7347
+      ]
+    ]
+  },
+  "Corollary 3": {
+    "lead": "To test whether a vector lies in a polyhedron, we need only its components along the normals to the defining half-spaces.",
+    "steps": [
+      "A zero-variance projection either imposes no restriction or makes the event empty. Standardize the remaining projections to express the event as a lower orthant. Its Gaussian width is \\(g_P\\).",
+      "The standardized rows have \\(\\ell_1\\) norm at most \\(J\\). The uniform and polynomial envelopes therefore increase by at most that factor.",
+      "Weighted Hölder gives a coordinate fourth-moment budget of \\(J^4B^2\\), so the common parameter becomes \\(J^2B\\). The triangle inequality for the Orlicz norm gives \\(JK\\)."
+    ],
+    "uses": [
+      "Theorem 1",
+      "Theorem 2",
+      "Corollary 2"
+    ],
+    "lines": [
+      [
+        6308,
+        6344
+      ],
+      [
+        6346,
+        6367
+      ],
+      [
+        6368,
+        6405
+      ]
+    ]
+  },
+  "Lemma 1": {
+    "lead": "A rectangle changes membership when the largest face violation crosses a short interval, so we seek a bound that retains the expected maximum of the face projections.",
+    "steps": [
+      "First normalize the common face variance to \\(1\\). Pair every bounded summand with an independent copy and select a member of each pair with an independent sign. Given the pairs, the sum is a fixed shift plus a Rademacher sum.",
+      "If all conditional face variances are at least \\(1/4\\), Lemma C.1 bounds the shell probability. Symmetrization and contraction of the squared coefficients bound the exceptional probability by a constant times the envelope times the same expected maximum. Exponential moments give the logarithmic alternative.",
+      "For the Gaussian assertion, smooth the maximum of the affine face violations. Gaussian integration by parts and convexity control the expectation of the derivative of a ramp by the expected face maximum. The active normal has unit length almost surely after duplicate directions are merged, so the limit recovers the shell probability.",
+      "Rescale to variance \\(v\\). Conditioning on the independent shift only translates the thresholds, and the bounds just proved hold for every threshold vector."
+    ],
+    "uses": [
+      "Lemma C.1"
+    ],
+    "lines": [
+      [
+        5670,
+        5696
+      ],
+      [
+        5784,
+        5849
+      ],
+      [
+        5892,
+        5943
+      ],
+      [
+        5954,
+        5970
+      ]
+    ]
+  },
+  "Lemma 2": {
+    "lead": "The logistic smoother has an exact interpretation as a rectangle with randomly displaced faces, so anti-concentration can bound the error at each endpoint.",
+    "steps": [
+      "Generate the threshold shifts with independent mean-one exponential variables and let \\(R_h\\) be the largest absolute shift. The original and perturbed indicators can differ only in the shell obtained by moving every threshold out and in by \\(R_h\\).",
+      "Conditional on the shifts, Lemma 1 bounds the shell probability for both the sum and its Gaussian target. Each log-ratio of exponentials has tails bounded by \\(2e^{-s}\\), so a union bound over \\(2p\\) faces and tail integration give \\(\\mathbb E R_h\\le ChL\\).",
+      "Average over the shifts, apply the triangle inequality at both endpoints and take the supremum over thresholds. Since \\(h\\ge\\delta\\), the two endpoint errors together cost at most \\(Ch\\kappa L\\)."
+    ],
+    "uses": [
+      "Lemma 1"
+    ],
+    "lines": [
+      [
+        2616,
+        2633
+      ],
+      [
+        2634,
+        2675
+      ],
+      [
+        2676,
+        2687
+      ]
+    ]
+  },
+  "Proposition 1": {
+    "lead": "The comparison starts with very little Gaussian noise, so the proof estimates the derivatives directly near the starting point and uses Gaussian integration by parts once the seed is available.",
+    "steps": [
+      "Apply Lemma B.1 on the Slepian path. Sum the signed third moments at a common point and move the positive logistic weights in the fourth-order terms back to that point. The relative moment bounds supply \\(s_3\\) and \\(s_4\\).",
+      "At every Slepian time, one independent component carries at least half the face variance. Lemmas 1 and A.1 therefore bound the mean logistic weight \\(F(1-F)\\) by \\(Ch\\kappa\\). Integrating the resulting direct estimates over the initial interval of length at most \\(Lh^2\\) gives the initialization bound.",
+      "On the calibrated path, split the Gaussian into two independent equal-variance parts. Keep one in the base to establish its boundary bound by Lemma 1, and use the other in Lemma B.2. The signed cubic matrix and the same-copy and independent-copy fourth-moment matrices give the respective moment factors.",
+      "The paired Gaussian derivatives contribute \\((t+\\varepsilon)^{-1}\\). The calibrated third moment has multiplier \\(1-t^2\\), whose derivative supplies the extra factor \\(t\\) in the cubic bound. The fourth-order remainder retains the full reciprocal."
+    ],
+    "uses": [
+      "Lemma 1",
+      "Lemma A.1",
+      "Lemma B.1",
+      "Lemma B.2"
+    ],
+    "lines": [
+      [
+        3476,
+        3554
+      ],
+      [
+        3570,
+        3746
+      ],
+      [
+        4259,
+        4541
+      ],
+      [
+        1485,
+        1531
+      ]
+    ]
+  },
+  "Theorem 3": {
+    "lead": "With independent coordinates, a small relative error in each tail can produce a visible error at the typical maximum.",
+    "steps": [
+      "Choose the centered, unit-variance two-point law on \\(B_n\\) and \\(-1/B_n\\), whose third moment is \\(B_n-1/B_n\\).",
+      "At the threshold \\(\\Phi(x_n)^{p_n}=e^{-1}\\), Lemma F.1 gives the leading relative tail error \\((B_n-1/B_n)x_n^3/(6\\sqrt n)\\).",
+      "Taking \\(p_n\\)th powers of the coordinate distribution functions contributes the factor \\(e^{-1}\\), yielding the lower constant \\(1/(4e)\\) after normalization."
+    ],
+    "uses": [
+      "Lemma F.1"
+    ],
+    "lines": [
+      [
+        7569,
+        7581
+      ],
+      [
+        7581,
+        7620
+      ],
+      [
+        7621,
+        7636
+      ]
+    ]
+  },
+  "Theorem 4": {
+    "lead": "Central symmetry cancels every third moment, yet a maximum over many rare coordinates can still give a rectangle error of order \\(B_n g_{\\Sigma_n}L_n/\\sqrt n\\).",
+    "steps": [
+      "In Lemma F.3, activate the rare signs together with probability \\(\\log(m_n)/(2n)\\) and choose amplitude \\(a=B_n-1\\) to respect the envelope.",
+      "With high probability one coordinate receives a positive sign at every activation, giving a mean rare shift asymptotic to \\(a\\log(m_n)/(2\\sqrt n)\\), half its Gaussian counterpart.",
+      "Lemma F.2 multiplies this mean gap by a leading density of order \\(w_n\\), while the Rademacher approximation from Lemma F.1 and the quadratic shift error are smaller."
+    ],
+    "uses": [
+      "Lemma F.1",
+      "Lemma F.2",
+      "Lemma F.3"
+    ],
+    "lines": [
+      [
+        8061,
+        8108
+      ],
+      [
+        8127,
+        8159
+      ],
+      [
+        8012,
+        8035
+      ]
+    ]
+  },
+  "Theorem 5": {
+    "lead": "At fourth moment order, rare activations allow the amplitude to grow while the coordinate and envelope moment budgets stay fixed.",
+    "steps": [
+      "With activation probability \\(\\theta=\\log(m_n)/(2n)\\) and amplitude \\(a=\\theta^{-1/4}\\), Lemma F.3 bounds coordinate fourth moments by \\(4\\) and the envelope fourth moment by \\(16\\).",
+      "The Gaussian rare maximum exceeds the original rare maximum in mean by order \\(a\\log(m_n)/\\sqrt n\\), which Lemma F.2 multiplies by a leading density of order \\(w_n\\).",
+      "The Gaussian width is asymptotic to \\(w_n\\), so substituting the amplitude yields the rate \\(g_{\\Sigma_n}n^{-1/4}L_n^{3/4}\\), matched above by Theorem 2(ii)."
+    ],
+    "uses": [
+      "Lemma F.1",
+      "Lemma F.2",
+      "Lemma F.3",
+      "Theorem 2"
+    ],
+    "lines": [
+      [
+        8065,
+        8117
+      ],
+      [
+        8127,
+        8175
+      ],
+      [
+        8174,
+        8206
+      ]
+    ]
+  },
+  "Theorem 6": {
+    "lead": "As the fourth-moment envelope grows, selecting a random subset of the rare coordinates lets the maximum grow without exhausting the fourth-moment budget of any fixed coordinate.",
+    "steps": [
+      "At \\(q=4\\), Theorem 8’s mask probability becomes \\(B_n^{-2}\\), and its amplitude \\(a=(B_n/2)\\theta^{-1/4}\\) uses the envelope budget at activation probability \\(\\theta\\).",
+      "With mean activation count \\(\\log(m_n)/(4\\log(2B_n^2))\\), some coordinate receives every active positive increment with high probability, while the mean Gaussian shift is negligible on that scale.",
+      "Substituting \\(\\mathcal K_{n,4}=B_n\\) into Theorem 8 gives the factor \\(B_n/\\{\\log(e+B_n)\\}^{3/4}\\)."
+    ],
+    "uses": [
+      "Theorem 8"
+    ],
+    "lines": [
+      [
+        8229,
+        8254
+      ],
+      [
+        8299,
+        8337
+      ],
+      [
+        8394,
+        8402
+      ]
+    ]
+  },
+  "Theorem 7": {
+    "lead": "A rare activation shared across the coordinate array tests how much error a \\(q\\)th-moment envelope alone can permit.",
+    "steps": [
+      "Set \\(\\theta=\\log(m_n)/(2n)\\) and choose the unmasked amplitude \\(a=(B_n/2)\\theta^{-1/q}\\), so Lemma F.3 bounds the \\(L^q\\) envelope by \\(1+B_n/2\\).",
+      "The Gaussian rare maximum has asymptotically twice the mean of the original rare maximum, producing the factor \\(B_n g_{\\Sigma_n}n^{-1/2+1/q}L_n^{1-1/q}\\) through Lemma F.2.",
+      "For fixed \\(B\\) and \\(q>4\\), the rare fourth-moment contribution \\((B^4/16)\\theta^{1-4/q}\\) vanishes, so each coordinate fourth moment tends to \\(1\\)."
+    ],
+    "uses": [
+      "Lemma F.1",
+      "Lemma F.2",
+      "Lemma F.3"
+    ],
+    "lines": [
+      [
+        8065,
+        8078
+      ],
+      [
+        8139,
+        8202
+      ],
+      [
+        8115,
+        8125
+      ]
+    ]
+  },
+  "Theorem 8": {
+    "lead": "When the envelope term dominates the Bennett upper bound, the cost of finding a coordinate that receives every rare increment accounts for its logarithmic denominator.",
+    "steps": [
+      "Choose the amplitude \\(a\\), activation probability \\(\\theta\\), and mask probability \\(\\pi\\) so that \\(a\\theta^{1/q}=B_n/2\\) and \\(\\theta\\pi a^4=B_n^2/16\\), meeting both moment budgets.",
+      "With an expected activation count of order \\(\\log(m_n)/\\log(e+\\mathcal K_{n,q})\\), one rare coordinate realizes all active positive increments with high probability, whereas the mean Gaussian shift is negligible.",
+      "Lemma F.2 multiplies the mean gap by the leading density of order \\(w_n\\), comparable to the Gaussian width, and Theorem 2(ii) gives the matching upper bound."
+    ],
+    "uses": [
+      "Lemma F.1",
+      "Lemma F.2",
+      "Lemma F.3",
+      "Theorem 2"
+    ],
+    "lines": [
+      [
+        8234,
+        8257
+      ],
+      [
+        8299,
+        8337
+      ],
+      [
+        8338,
+        8393
+      ]
+    ]
+  },
+  "Lemma A.1": {
+    "lead": "Although a logistic derivative may be large near a face, averaging recovers one power of the smoothing width because only a thin shell contributes.",
+    "steps": [
+      "Shift every threshold by the same amount \\(s\\), and denote the new smoother by \\(F_s\\). Its derivative is \\(F_s(1-F_s)/h\\). On \\([-h,h]\\) this product stays within a fixed factor of its value at zero, so \\(F(1-F)\\le(e/2)(F_h-F_{-h})\\).",
+      "Use the same exponential variables to represent both smoothers. Their difference is the probability of a shell whose paired thresholds always differ by \\(2h\\). Conditioning on the variables and using the assumed shell estimate gives \\(\\mathbb E[F(1-F)]\\le Ch\\kappa\\).",
+      "Insert this estimate in the pointwise bound for translated directional derivatives. With the translations measured in the face norm and bounded by \\(h\\), the averaged derivative of order \\(q\\) costs \\(h^{1-q}\\kappa\\) times the product of the directional face norms."
+    ],
+    "uses": [],
+    "lines": [
+      [
+        2874,
+        2902
+      ],
+      [
+        2903,
+        2927
+      ],
+      [
+        2928,
+        2933
+      ]
+    ]
+  },
+  "Lemma B.1": {
+    "lead": "Evaluating the third derivatives at one common random point makes cancellation across the summands visible before the error is bounded.",
+    "steps": [
+      "Differentiate the expectation over the Gaussian variance, the Bernoulli retention probabilities and the retained amplitudes. The Gaussian heat identity gives a Hessian. For each mask, remove that summand and average the change conditional on the remaining base.",
+      "Taylor-expand along the segment that reinserts an independent copy. Centering removes the linear terms, and the relation \\(\\varpi(t)\\gamma(t)^2=1-t\\) cancels the second-order contribution against the Gaussian Hessian.",
+      "Restore the removed summand in the Hessian and move the cubic derivative to the full point. Its signed coefficient is \\(q_3'(t)/6\\) with \\(q_3(t)=(1-t)\\gamma(t)\\). The fourth derivatives on the insertion segments give the three displayed kernels, with one or two independent copies as specified."
+    ],
+    "uses": [],
+    "lines": [
+      [
+        3254,
+        3307
+      ],
+      [
+        3308,
+        3391
+      ],
+      [
+        3392,
+        3474
+      ]
+    ]
+  },
+  "Lemma B.2": {
+    "lead": "The fourth-order remainder evaluates derivatives at different translated points, but the moment assumptions control sums of matrices at a common Gaussian base.",
+    "steps": [
+      "Condition on the base, translations and directions. Two integrations by parts in the repeated direction replace two derivatives by a centered Gaussian quadratic form divided by \\(\\sigma^2\\). Expand the one or two remaining derivatives into products of face probabilities.",
+      "Expand each translated logistic weight around the common base, using the small ratio between the translation and \\(h\\) to obtain a convergent series. Now collect the directional coefficients across observations before estimating the Gaussian averages.",
+      "The conditional covariance bound controls those coefficient matrices in operator norm. With zero shifts the signed cubic moment gives the sharper first-order factor, and the two weighted fourth-moment bounds give the sharper second-order factor.",
+      "Pair the coefficient matrices with the Gaussian matrices by operator–nuclear norm duality. Lemma B.4 bounds the sum of the latter norms after averaging the base. Summing the series restores the powers of \\(h\\) and \\(\\sigma\\) in the result."
+    ],
+    "uses": [
+      "Lemma B.4"
+    ],
+    "lines": [
+      [
+        3827,
+        3916
+      ],
+      [
+        3917,
+        3983
+      ],
+      [
+        4030,
+        4143
+      ],
+      [
+        4188,
+        4249
+      ]
+    ]
+  },
+  "Lemma B.3": {
+    "lead": "A reference weight depending on a single face lets us control the displacement of a tilted Gaussian mean by the mass lost relative to that face.",
+    "steps": [
+      "Normalize the weight \\(w\\) to a probability law. For a vector \\(t\\) perpendicular to the face normal, Jensen’s inequality and \\(w\\le b\\) bound the exponential moment by that of the reference weight. Under the Gaussian law its normal coordinate is independent of \\(t\\cdot G\\).",
+      "Choose \\(t\\) to be the orthogonal component of the tilted mean. This bounds its squared length by \\(2\\log(p_b/p_w)\\). Cauchy–Schwarz bounds the remaining normal component by its weighted second moment, and the orthogonal decomposition gives the result."
+    ],
+    "uses": [],
+    "lines": [
+      [
+        4587,
+        4620
+      ],
+      [
+        4621,
+        4655
+      ]
+    ]
+  },
+  "Lemma B.4": {
+    "lead": "Products of logistic face weights couple the Gaussian second derivative to the event of being near the boundary, so their summed matrix norms require an estimate independent of rank.",
+    "steps": [
+      "Each logistic product defines a log-concave tilt of Gaussian measure. Prékopa’s theorem bounds its covariance by the identity. This reduces the nuclear norm estimate to tilted mean terms and a signed trace summed over face tuples.",
+      "Compare each tilted mean to a reference depending on its first face. Lemma B.3, Gaussian projection moments and the log-sum inequality bound the total mean contribution using the concentration of the base.",
+      "Sum the signed trace over the face tuples before taking its absolute value. A common threshold derivative and a Gamma mixture express the result through Gaussian integrals over rectangles with random thresholds. Lemma B.5 controls these derivatives for independent normals.",
+      "Adjoin a separate, small orthogonal component to each normal so that the enlarged normals are independent. Let the perturbation tend to zero and compress the matrix to its original coordinates. The scale condition \\(\\sigma\\ge\\delta\\sqrt L\\) reduces the resulting bound to the stated order."
+    ],
+    "uses": [
+      "Lemma B.3",
+      "Lemma B.5"
+    ],
+    "lines": [
+      [
+        4744,
+        4815
+      ],
+      [
+        4817,
+        4876
+      ],
+      [
+        4878,
+        4954
+      ],
+      [
+        4975,
+        5013
+      ]
+    ]
+  },
+  "Lemma B.5": {
+    "lead": "A common movement of all thresholds differentiates a Gaussian integral over a polyhedron, and the faces and their pairwise intersections determine the derivative.",
+    "steps": [
+      "Differentiate the Gaussian variance and, independently, rescale the thresholds. Equating the two expressions for the derivative gives the radial trace identity. Differentiate it in all thresholds together and condition on one Gaussian projection to express the result using first and mixed second derivatives of the Gaussian distribution function.",
+      "Interpret these nonnegative derivatives as Gaussian masses on faces and intersections of two faces. Extend each stratum a short distance outwards along its normal directions. A point in any such region has a unique nearest point on the polyhedron, so the regions are disjoint.",
+      "Let \\(R(G)\\) be one plus the largest norm of a projection onto a subspace spanned by one or two face normals. The regions lie in an outer shell of width \\(1/R(G)\\) in Gaussian coordinates. Conditional on \\(G\\), concentration of the independent base bounds this shell by \\(C\\kappa(\\sigma/R(G)+\\delta)\\).",
+      "The geometric estimate weights that shell by \\(R(G)^3\\). Gaussian projection moments bound the expected square and cube by \\(CL\\) and \\(CL^{3/2}\\), respectively, giving the claimed derivative estimate."
+    ],
+    "uses": [],
+    "lines": [
+      [
+        5080,
+        5156
+      ],
+      [
+        5355,
+        5399
+      ],
+      [
+        5401,
+        5435
+      ],
+      [
+        5466,
+        5483
+      ]
+    ]
+  },
+  "Lemma C.1": {
+    "lead": "On the discrete cube, changes along edges reveal how often the maximum of affine functions can fall in a short interval, even when an endpoint carries an atom.",
+    "steps": [
+      "First perturb the thresholds so the maximizing affine function is unique at each vertex. Compose the maximum with the integral of a ramp whose linear portion extends beyond the interval by an amount set by the largest coefficient.",
+      "Convexity along a cube edge makes the average signed derivative nonnegative. On edges meeting the interval, this average also bounds the squared active slope divided by the enlarged width. Sum over the coordinates and use the lower bound on the squared length of every active coefficient vector.",
+      "The same sum of signed derivatives is bounded above by the expected positive maximum of the original linear forms. Compare the two bounds and send the perturbation to zero through enlarged closed intervals. Under the unit-length upper bound, the Rademacher exponential moment and Jensen’s inequality give the logarithmic estimate."
+    ],
+    "uses": [],
+    "lines": [
+      [
+        5543,
+        5564
+      ],
+      [
+        5566,
+        5618
+      ],
+      [
+        5620,
+        5665
+      ]
+    ]
+  },
+  "Lemma C.2": {
+    "lead": "To express boundary probabilities through the width of the Gaussian target, we first compare its expected maximum with that of the bounded sum using only increment tails.",
+    "steps": [
+      "Index the signed coordinates and zero by \\(T=\\{0,\\pm e_1,\\ldots,\\pm e_p\\}\\). For a contrast of two indices, the two scales in Bernstein’s inequality are its standard deviation \\(d_2(s,t)\\), which is also its Gaussian standard deviation, and the envelope distance \\(d_1(s,t)=\\delta\\mathbf 1_{s\\ne t}\\).",
+      "Dirksen’s mixed-tail chaining bound at the zero index controls the expected maximum by \\(\\gamma_2(T,d_2)+\\gamma_1(T,d_1)\\) up to absolute factors and an additive constant. Unit marginal variances bound the extra single-coordinate term.",
+      "For the discrete distance, use only the zero index at coarse levels and include all \\(2p+1\\) labels as soon as the admissible net size permits it. The sum of the earlier level costs is at most \\(C\\delta L\\).",
+      "For the variance distance, the Gaussian majorizing-measure theorem bounds \\(\\gamma_2(T,d_2)\\) by \\(Cg_\\Sigma\\). Here coincident Gaussian coordinates may be identified even if the covariance is singular. Finally \\(g_\\Sigma\\ge\\sqrt{2/\\pi}\\) absorbs the additive constant."
+    ],
+    "uses": [],
+    "lines": [
+      [
+        5992,
+        6025
+      ],
+      [
+        6027,
+        6056
+      ],
+      [
+        6058,
+        6069
+      ],
+      [
+        6071,
+        6092
+      ]
+    ]
+  },
+  "Lemma E.1": {
+    "lead": "To estimate the shift left by conditioning on large observations, we need a bound on the expected maximum that uses both a coordinate variance budget and a moment bound on the envelope.",
+    "steps": [
+      "The envelope scale \\(A\\) must be nonnegative, as the printed statement makes explicit. If \\(A=0\\), the moment bound forces every vector to vanish almost surely.",
+      "For \\(A>0\\), truncate at \\(u=AL^{-1/q}\\) and center each retained vector. The coordinate variance sums are at most \\(v\\), and the summand envelope is at most \\(2u\\).",
+      "Apply Bernstein’s inequality to the \\(2p\\) signed coordinates and integrate the tail to get a bound of order \\(\\sqrt{vL}+uL\\). The omitted centered sum costs at most \\(2A^q u^{1-q}\\), and the cutoff makes both envelope contributions of order \\(AL^{1-1/q}\\)."
+    ],
+    "uses": [],
+    "lines": [
+      [
+        6453,
+        6471
+      ],
+      [
+        6467,
+        6477
+      ],
+      [
+        6477,
+        6495
+      ]
+    ]
+  },
+  "Lemma E.2": {
+    "lead": "The Bennett refinement needs to keep the expected maximum of the sum of large copy differences intact until both moment assumptions can be brought to bear.",
+    "steps": [
+      "Apply Lemma E.4 to the logistic rectangle approximation at cutoff \\(h=(\\phi L)^{-1}\\), bounding the large-increment drift by \\(M_h\\) in expected norm and the covariance bias by \\(v_h/2\\) entrywise.",
+      "To use coordinate fourth moments in the remainder, move the positive logistic weights to a common evaluation point before summing over observations.",
+      "Average the derivative bounds with the Gaussian boundary estimate from Lemmas A.1 and 1, then integrate in time and recover rectangle probabilities by Lemma E.3."
+    ],
+    "uses": [
+      "Lemma E.4",
+      "Lemma A.1",
+      "Lemma 1",
+      "Lemma E.3"
+    ],
+    "lines": [
+      [
+        6991,
+        7016
+      ],
+      [
+        7017,
+        7095
+      ],
+      [
+        7097,
+        7160
+      ]
+    ]
+  },
+  "Lemma E.3": {
+    "lead": "Smoothing must recover rectangle probabilities even when only the Gaussian endpoint has a known boundary-concentration estimate.",
+    "steps": [
+      "The logistic mixture expresses the smooth discrepancy as an average over random threshold shifts, all of magnitude at most \\(d=KhL\\) with probability at least \\(3/4\\) for a suitable absolute \\(K\\).",
+      "Expand or contract the rectangle according to the discrepancy’s sign, using monotonicity for the arbitrary vector and Lemma 1 to bound the Gaussian boundary layer.",
+      "Absorb the exceptional shifts using their probability bound, which the paper obtains by Markov’s inequality and Lean derives directly from the exponential variables."
+    ],
+    "uses": [
+      "Lemma 1"
+    ],
+    "lines": [
+      [
+        6827,
+        6846
+      ],
+      [
+        6847,
+        6872
+      ],
+      [
+        6864,
+        6878
+      ]
+    ]
+  },
+  "Lemma E.4": {
+    "lead": "Pairing each summand with an independent copy turns its contribution to the interpolation derivative into a difference of gradients, even for skewed summands.",
+    "steps": [
+      "Differentiate along \\(W_s=\\sqrt{s}\\,W+\\sqrt{1-s}\\,Z\\) and integrate by parts in the Gaussian coordinates to obtain the covariance–Hessian term.",
+      "Swapping a summand with its copy reverses the increment, pairing gradients at the segment endpoints for retained increments and leaving a conditional drift from discarded increments.",
+      "Apply the trapezoidal identity to the directional Hessian along that segment, using equality of endpoint expectations to leave a fourth-derivative remainder with coefficient \\(-s/8\\)."
+    ],
+    "uses": [],
+    "lines": [
+      [
+        6913,
+        6931
+      ],
+      [
+        6932,
+        6957
+      ],
+      [
+        6958,
+        6988
+      ]
+    ]
+  },
+  "Lemma E.5": {
+    "lead": "A second truncation lets the variance of the retained increments determine the logarithmic improvement in the maximum bound.",
+    "steps": [
+      "Central symmetry keeps each vector centered after truncation at \\(u\\), so Bennett’s exponential bound applies to every signed coordinate sum.",
+      "Sum the exponential bounds over the \\(2p\\) signed coordinates and choose \\(\\lambda=u^{-1}\\log(1+u^2L/v)\\) to obtain the logarithmic denominator for \\(v>0\\).",
+      "The omitted sum costs at most \\(A^q/u^{q-1}\\) by the envelope moment, and when \\(v=0\\) every coordinate vanishes almost surely."
+    ],
+    "uses": [],
+    "lines": [
+      [
+        7178,
+        7192
+      ],
+      [
+        7193,
+        7211
+      ],
+      [
+        7212,
+        7222
+      ]
+    ]
+  },
+  "Lemma F.1": {
+    "lead": "To detect skewness at the threshold of a high-dimensional maximum, we need a relative error for the strict scalar tail that also applies to lattice laws.",
+    "steps": [
+      "Tilt the product law so the sum has mean \\(x\\), and use bounds on the tilted variance and fourth cumulant to expand its log moment-generating function.",
+      "Apply Berry–Esseen to the standardized tilted sum and integrate its strict upper tail against an exponential weight, preserving the endpoint convention at atoms.",
+      "Undoing the tilt and comparing with the weighted normal integral leaves \\(\\gamma x^3/6\\) as the leading log tail correction, where \\(\\gamma\\) sums the third moments."
+    ],
+    "uses": [],
+    "lines": [
+      [
+        7402,
+        7494
+      ],
+      [
+        7495,
+        7534
+      ],
+      [
+        7535,
+        7553
+      ]
+    ]
+  },
+  "Lemma F.2": {
+    "lead": "The symmetric examples create an orthant discrepancy from a difference in the mean shifts of two approximately equal leading maxima.",
+    "steps": [
+      "Condition on each shift, using its independence from its own leading variable to replace the first distribution function by \\(F\\) at cost \\(\\epsilon\\).",
+      "Expand both shifted values of \\(F\\) about \\(t\\), obtaining the linear term \\(F'(t)(\\mathbb{E}V-\\mathbb{E}U)\\) and a quadratic remainder controlled by the two shift second moments."
+    ],
+    "uses": [],
+    "lines": [
+      [
+        7670,
+        7675
+      ],
+      [
+        7676,
+        7687
+      ]
+    ]
+  },
+  "Lemma F.3": {
+    "lead": "Indexing coordinates by a pair lets the number of leading Gaussian coordinates control the width while a separate index controls the size of rare maxima.",
+    "steps": [
+      "Each coordinate combines a Rademacher sign shared across its row with a masked rare sign shared across its column, giving nonzero covariance only to pairs that share an index.",
+      "The covariance range consists of arrays \\(b_j+d_u\\) with one redundant constant, giving rank \\(r+m-1\\), and averaging over the signs eliminates the odd terms in the fourth moment.",
+      "For the matching Gaussian \\(sG_j+\\sqrt v\\,H_u\\), conditioning on \\(G\\) gives the lower width bound \\(s g_r\\), and the triangle inequality adds at most \\(\\sqrt v\\, g_m\\)."
+    ],
+    "uses": [],
+    "lines": [
+      [
+        7909,
+        7929
+      ],
+      [
+        7930,
+        7949
+      ],
+      [
+        7950,
+        7963
+      ]
+    ]
+  },
+  "Lemma G.1": {
+    "lead": "Concentration in two face projections depends on their angle because nearly parallel normals impose nearly the same restriction.",
+    "steps": [
+      "Project onto one or two normals. If the projection matrix is \\(D\\), the covariance in these coordinates is \\(\\tau^2DD^\\top\\).",
+      "On the frequency cube of radius \\(1/h\\), each projected summand has small phase. Symmetrizing with an independent copy gives a Gaussian bound on the characteristic function.",
+      "Majorize the box indicator by a product of Fejér kernels. The Gaussian integral costs the reciprocal square root of the Gram determinant. This gives \\(Ch\\) for one face and \\(Ch^2/\\nu_{jk}\\) for two nonparallel faces.",
+      "Sum over cells of side \\(h\\) against integrable logistic majorants. Uniformity over translations permits conditioning on any independent shift."
+    ],
+    "uses": [],
+    "lines": [
+      [
+        8463,
+        8471
+      ],
+      [
+        8473,
+        8505
+      ],
+      [
+        8507,
+        8542
+      ],
+      [
+        8544,
+        8598
+      ]
+    ]
+  },
+  "Lemma G.2": {
+    "lead": "As two normals approach parallelism, the two-face concentration bound worsens, but the coefficient multiplying that pair in the Hessian approaches zero.",
+    "steps": [
+      "Expand the Hessian into single-face terms and pair terms. For a nonparallel pair, resolving the coefficient along the normalized difference of the signed normals extracts \\(1-|u_j\\cdot u_k|\\). Lemma G.1 then gives a pair bound proportional to \\(\\delta^2\\nu_{jk}/h^2\\).",
+      "For a second estimate, transfer the repeated derivatives to the independent Gaussian component. Expand each translated weight at a common base before taking absolute values, so that the covariance sum still controls the signed coefficient matrix.",
+      "The Gaussian matrix moments and Lemma G.1 give bounds proportional to \\(mr\\delta^2 v^{-3/2}\\) for the single-face sum and \\(r\\delta^2/(\\nu_{jk}v)\\) for a nonparallel pair. The geometric mean of the two pair bounds removes \\(\\nu_{jk}\\). Sum over pairs, observing that the coefficient vanishes for parallel or antiparallel normals."
+    ],
+    "uses": [
+      "Lemma B.1",
+      "Lemma G.1"
+    ],
+    "lines": [
+      [
+        8702,
+        8825
+      ],
+      [
+        8826,
+        8937
+      ],
+      [
+        8939,
+        8950
+      ]
+    ]
+  },
+  "Proposition H.1": {
+    "lead": "The derivative bound alone loses a logarithm near the start of the interpolation. A signed entropy perturbation lets us estimate an entire increment at once.",
+    "steps": [
+      "Condition on the seed and use signed faces. The remaining Gaussian convolution obeys a heat equation.",
+      "Split the summands into two groups that each carry appreciable variance in every face. Add a common random shift to control short intervals even for discrete summands.",
+      "Express the curvature of each face density by a variational identity. Completing the square gives one inequality. Density of the generator range gives the reverse inequality and hence the identity.",
+      "Solve the implicit perturbation equation with either sign. Its heat equation supplies a signed term. A two-point Hessian estimate relates this term to derivatives at the translated arguments that arise in replacements.",
+      "Differentiate along the path and center the replacement terms. One inequality bounds the perturbed increment. A second controls its curvature cost and the drift. Their combination absorbs the leading error.",
+      "Choose a fixed regularization level for each outer interval. Bound the endpoint change and integrate the regularization error using conditional fourth moments.",
+      "For nearly opposite normals, the ridge bound and a maximum over ordered pairs control the integrated drift. Use both signs and remove the shift. Averaging over the seed gives a bound uniform in the original thresholds."
+    ],
+    "uses": [],
+    "lines": [
+      [
+        9001,
+        9072
+      ],
+      [
+        9073,
+        9189
+      ],
+      [
+        9190,
+        9466
+      ],
+      [
+        9467,
+        9631
+      ],
+      [
+        9632,
+        9766
+      ],
+      [
+        9767,
+        9975
+      ],
+      [
+        9976,
+        10225
+      ]
+    ]
+  }
+}
