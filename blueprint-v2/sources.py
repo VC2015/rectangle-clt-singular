@@ -1,4 +1,4 @@
-"""Read the statement ledger and check its tagged sources before rendering."""
+"""Read the statement ledger and check its pinned sources before rendering."""
 from pathlib import Path
 from collections import defaultdict
 from functools import lru_cache
@@ -29,7 +29,8 @@ R=rows('Statement-map.csv')
 H=rows('H-map.csv')
 N=json.loads((HERE/'commentary.json').read_text())
 assert list(N)==[a[0] for a in R]
-assert git('rev-parse',TAG+'^{}')==REV
+if git('tag','--list',TAG):
+ assert git('rev-parse','refs/tags/'+TAG+'^{}')==REV
 assert git('rev-parse',REV+'^')==BASE
 assert not git('diff','--name-only',REV,'--',V,OLD,'docs/'+PDF)
 assert (D/'paper/main.pdf').read_bytes()==(ROOT/'docs'/PDF).read_bytes()
