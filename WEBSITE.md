@@ -1,13 +1,5 @@
 # Paper website
 
-The GitHub Pages site is built directly from `docs/` on `main`, without a build step or external dependencies. Its intended address is https://vc2015.github.io/rectangle-clt-singular/.
+GitHub Pages serves `docs/` on `main`. The [homepage](https://vc2015.github.io/rectangle-clt-singular/) links to the December revision and the November archive. Keep the v1 files and their original relative URLs intact. The manuscript in `docs/Rectangle_CLT_arxiv-v2.pdf` matches `lean-rectangle-clt-arxiv-v2/paper/main.pdf` exactly. The arXiv link uses the unversioned identifier so that it works during replacement.
 
-To enable publication, open this repository's **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/docs**, and save. Subsequent commits to `docs/` update the site automatically.
-
-The two PDFs in `docs/` are exact copies of the public manuscript and supplement in `research-rectangle-clt-singular/`. Keep their original filenames so that links between the documents continue to work. When replacing them, update the page counts, dates, and links in `docs/index.html`, the metadata in its head, `docs/citation.bib`, and `docs/sitemap.xml` as needed.
-
-The website, README and BibTeX record link to [arXiv:2611.21474v1](https://arxiv.org/abs/2611.21474v1).
-
-Keep the Lean scope statement aligned with [the v1 verification guide](LEAN_VERIFICATION_V1.md). The [V4 guide](LEAN_VERIFICATION.md) belongs to the frozen 7 November archive.
-
-The page provides descriptive and scholarly citation metadata and a sitemap. Search indexing is controlled by search engines; publication alone does not establish that the site has been indexed.
+The [v2 verification record](LEAN_VERIFICATION_V2.md) describes the new evidence. The [v1 guide](LEAN_VERIFICATION_V1.md) and [7 November guide](LEAN_VERIFICATION.md) document earlier versions.
